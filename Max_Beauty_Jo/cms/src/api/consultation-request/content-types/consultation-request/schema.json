@@ -1,0 +1,54 @@
+{
+  "kind": "collectionType",
+  "collectionName": "consultation_requests",
+  "info": {
+    "singularName": "consultation-request",
+    "pluralName": "consultation-requests",
+    "displayName": "Consultation requests",
+    "description": "طلبات الاستشارة"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "phone": {
+      "type": "string",
+      "required": true
+    },
+    "concern": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "enumeration",
+      "enum": [
+        "whatsapp",
+        "call"
+      ],
+      "default": "whatsapp"
+    },
+    "message": {
+      "type": "text"
+    },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "request_status": {
+      "type": "enumeration",
+      "enum": [
+        "new",
+        "contacted",
+        "done"
+      ],
+      "default": "new"
+    }
+  }
+}

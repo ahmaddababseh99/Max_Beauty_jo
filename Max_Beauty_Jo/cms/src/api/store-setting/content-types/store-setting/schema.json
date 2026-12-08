@@ -1,0 +1,168 @@
+{
+  "kind": "singleType",
+  "collectionName": "store_settings",
+  "info": {
+    "singularName": "store-setting",
+    "pluralName": "store-settings",
+    "displayName": "Store settings",
+    "description": "إعدادات المتجر: مدة التوصيل الثابتة، رسالة كود الخصم، حد آخر القطع، العينات، ونصوص الأصالة والسعر"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "subscription_discount_percent": {
+      "type": "decimal",
+      "default": 10,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "subscription_intervals": {
+      "type": "json",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "max_samples": {
+      "type": "integer",
+      "default": 2,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "timezone": {
+      "type": "string",
+      "default": "Asia/Amman",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "order_number_prefix": {
+      "type": "string",
+      "default": "NA-",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "low_stock_threshold": {
+      "type": "integer",
+      "default": 3,
+      "min": 0,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "delivery_time_text": {
+      "type": "string",
+      "default": "خلال 24–48 ساعة",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "coupon_excluded_message": {
+      "type": "text",
+      "default": "كود الخصم ما بينطبق على المنتجات اللي عليها خصم أصلاً.",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "authenticity_title": {
+      "type": "string",
+      "default": "أصلي 100%",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "authenticity_text": {
+      "type": "string",
+      "default": "من الوكيل الرسمي بالأردن",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "price_note": {
+      "type": "string",
+      "default": "شامل الضريبة",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "brands_subtitle": {
+      "type": "string",
+      "default": "كلها من الوكلاء الرسميين بالأردن.",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "bundle_coupon_code": {
+      "type": "string",
+      "default": "BUNDLE12",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "routine_coupon_code": {
+      "type": "string",
+      "default": "ROUTINE10",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "budget_eco_max": {
+      "type": "decimal",
+      "default": 12,
+      "min": 0,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "budget_mid_max": {
+      "type": "decimal",
+      "default": 25,
+      "min": 0,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    }
+  }
+}

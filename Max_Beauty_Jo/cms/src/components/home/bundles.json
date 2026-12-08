@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_home_bundless",
+  "info": {
+    "displayName": "Bundles",
+    "icon": "layer"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "link": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    },
+    "bundles": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::routine-bundle.routine-bundle"
+    },
+    "limit": {
+      "type": "integer",
+      "default": 3
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "collectionType",
+  "collectionName": "samples",
+  "info": {
+    "singularName": "sample",
+    "pluralName": "samples",
+    "displayName": "Free samples",
+    "description": "العينات المجانية بالسلة"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "sort": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

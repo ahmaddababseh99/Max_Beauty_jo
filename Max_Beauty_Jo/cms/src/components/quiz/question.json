@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_quiz_questions",
+  "info": {
+    "displayName": "Quiz question",
+    "icon": "question"
+  },
+  "options": {},
+  "attributes": {
+    "key": {
+      "type": "enumeration",
+      "enum": [
+        "skin",
+        "concern",
+        "sensitivity",
+        "pregnancy",
+        "steps",
+        "budget"
+      ],
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "hint": {
+      "type": "text"
+    },
+    "options": {
+      "type": "component",
+      "component": "quiz.option",
+      "repeatable": true
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "kind": "collectionType",
+  "collectionName": "coupons",
+  "info": {
+    "singularName": "coupon",
+    "pluralName": "coupons",
+    "displayName": "Coupons",
+    "description": "أكواد الخصم: بتنطبق بس على المنتجات اللي ما عليها Discount، وما بتلمس رسوم التوصيل"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "code": {
+      "type": "string",
+      "unique": true,
+      "required": true
+    },
+    "label": {
+      "type": "string"
+    },
+    "percent": {
+      "type": "decimal",
+      "required": true,
+      "min": 1,
+      "max": 90
+    },
+    "min_order": {
+      "type": "decimal",
+      "default": 0
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "starts_at": {
+      "type": "datetime"
+    },
+    "expires_at": {
+      "type": "datetime"
+    },
+    "usage_limit": {
+      "type": "integer"
+    },
+    "used_count": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

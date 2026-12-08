@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_nav_menu_columns",
+  "info": {
+    "displayName": "Menu column",
+    "icon": "apps"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "links": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": true
+    }
+  }
+}

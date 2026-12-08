@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_nav_menu_items",
+  "info": {
+    "displayName": "Menu item",
+    "icon": "link"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "kind": {
+      "type": "enumeration",
+      "enum": [
+        "link",
+        "skin_mega",
+        "categories_mega",
+        "brands_mega"
+      ],
+      "default": "link",
+      "required": true
+    },
+    "url": {
+      "type": "string"
+    },
+    "highlight": {
+      "type": "boolean",
+      "default": false
+    },
+    "visible": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

@@ -1,0 +1,248 @@
+/* Tailwind CSS v4 (moved from CSS Modules on 2026-12-08, owner's request: "rebuild all pages using Tailwind, keep the
+   current layout and everything"). Components are styled with utility classes in their JSX; this file holds what every
+   page shares: the Tailwind setup, the design tokens and base styles (ported 1:1 from the approved demo,
+   reference/demo.html), the few shared classes (.wrap, .btn …) and the keyframes.
+
+   Setup rules that keep the approved look pixel for pixel (don't change them without checking every page):
+   - No Preflight (Tailwind's reset): the site keeps its own base styles below. Utilities sit in the last layer, so they
+     beat the base and the shared classes, as the component styles did before.
+   - Spacing is in px (--spacing: 4px; p-4 = 16px), as the design always was.
+   - Only the site's colours exist (bg-acc, text-ink, border-line …, from the tokens; plus white / black); Tailwind's
+     palette, rem font sizes, radii, shadows and container widths are switched off, so values are written exactly
+     (text-[14.5px], rounded-[24px], shadow-[…]).
+   - Breakpoints are the site's own, desktop first, used as max-* (≤) or plain (≥):
+       max-ph-xs ≤ 374 · max-ph-s ≤ 420 · max-ph ≤ 480 · max-ph-l ≤ 560 (phones) · max-tab-xs ≤ 600 · max-tab-s ≤ 640
+       · max-tab ≤ 700 · max-tab-m ≤ 760 · max-tab-l ≤ 900 (phones + tablets: the main switch) · max-lap-s ≤ 1000
+       · max-lap ≤ 1100;   ph-l: ≥ 561 · tab-l: ≥ 901
+   - hover: is a plain :hover, as before (Tailwind's own waits for a mouse); can-hover: is @media (hover: hover).
+   - Transitions without an easing use CSS's default `ease`, as before. */
+
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source("..");
+
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --container-*: initial;
+  --animate-*: initial;
+  --breakpoint-*: initial;
+
+  --spacing: 4px;
+  --default-transition-timing-function: ease;
+
+  --breakpoint-ph-xs: 375px;
+  --breakpoint-ph-s: 421px;
+  --breakpoint-ph: 481px;
+  --breakpoint-ph-l: 561px;
+  --breakpoint-tab-xs: 601px;
+  --breakpoint-tab-s: 641px;
+  --breakpoint-tab: 701px;
+  --breakpoint-tab-m: 761px;
+  --breakpoint-tab-l: 901px;
+  --breakpoint-lap-s: 1001px;
+  --breakpoint-lap: 1101px;
+
+  --color-white: #fff;
+  --color-black: #000;
+}
+/* the design tokens as Tailwind colours and fonts (they follow dark mode, see :root below) */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-blush: var(--blush);
+  --color-blush2: var(--blush2);
+  --color-acc: var(--acc);
+  --color-acc-ink: var(--accInk);
+  --color-plum: var(--plum);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-tile: var(--tile);
+  --color-bad: var(--bad);
+  --font-head: var(--font-readex), var(--font-plex), sans-serif;
+  --font-body: var(--font-plex), Tahoma, sans-serif;
+}
+
+@custom-variant hover (&:hover);
+@custom-variant can-hover (@media (hover: hover));
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#fffdfc, #151114);
+    --ink: light-dark(#1f1a1e, #f4eef1);
+    --mut: light-dark(#6d6470, #ab9faa);
+    --card: light-dark(#ffffff, #1d171b);
+    --line: light-dark(#efe3e3, #33292f);
+    --blush: light-dark(#f9e3de, #2b1d23);
+    --blush2: light-dark(#fdf3f0, #201820);
+    --acc: light-dark(#a8174a, #ff7aa2);
+    --accInk: light-dark(#ffffff, #2a0f1b);
+    --plum: #2b1426;
+    --ok: light-dark(#17724e, #5fd39f);
+    --warn: light-dark(#985700, #f3b25a);
+    --tile: light-dark(#f6eeec, #251c22);
+    --bad: light-dark(#c0262d, #ff7b7b);
+
+    /* fonts: set by next/font in app/layout.tsx */
+    --font-body: var(--font-plex), Tahoma, sans-serif;
+    --font-head: var(--font-readex), var(--font-plex), sans-serif;
+  }
+  /* Direction: Arabic is right-to-left, English left-to-right (<html dir>). Components use these instead of fixed values:
+     --x-fwd  sign of "forward" (towards the inline end) on the x axis, for slides and nudges
+     --fwd    rotation that turns the down-pointing chevron icon to point forward
+     --start  physical side of the inline start, for text forced to LTR (Latin brand names) */
+  :root { --x-fwd: -1; --fwd: 90deg; --start: right; }
+  :root[dir="ltr"] { --x-fwd: 1; --fwd: -90deg; --start: left; }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-padding-top: 140px; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16.5px/1.8 var(--font-body);
+    overflow-x: clip;
+  }
+  h1, h2, h3 { font-family: var(--font-head); line-height: 1.35; margin: 0; text-wrap: balance; font-weight: 600; }
+  h1 { font-size: clamp(30px, 4vw, 46px); }
+  h2 { font-size: clamp(23px, 2.6vw, 30px); }
+  h3 { font-size: 18px; font-weight: 500; }
+  a { color: inherit; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  a, button, label, summary, select { cursor: pointer; }
+  ::selection { background: var(--acc); color: var(--accInk); }
+  :focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; border-radius: 6px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  /* while the window is being resized (ResizeCalm.tsx), nothing slides or fades: a window narrowed past a breakpoint
+     used to show the mobile menu and the filter drawer sliding away for a moment (owner 2026-12-08: "don't display the
+     menu bar before anyone clicks the burger menu", "not fixed in all pages") */
+  html[data-resizing] *, html[data-resizing] *::before, html[data-resizing] *::after { transition: none !important; }
+}
+
+/* shared classes, used by every page (utilities on the same element win over them) */
+@layer components {
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px); }
+  .band { padding: clamp(32px, 4.5vw, 64px) 0; }
+  .ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .note { font-size: 13.5px; color: var(--mut); }
+
+  /* buttons (demo .btn); full width = add w-full */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px;
+    border-radius: 999px; background: var(--acc); color: var(--accInk); border: 2px solid var(--acc);
+    text-decoration: none; font-weight: 600; font-size: 16px; white-space: nowrap;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, filter 0.2s;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:active { transform: translateY(1px); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn.sm { min-height: 40px; padding: 0 16px; font-size: 14.5px; }
+  .btn.lt { background: #fff; border-color: #fff; color: var(--plum); }
+  .btn:disabled { background: var(--line); border-color: var(--line); color: var(--mut); cursor: not-allowed; filter: none; }
+
+  /* shared page primitives (demo .sh .more .grid .crumb .empty .cta .lead; .grid is .product-grid here) */
+  .sh { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .sh p { margin: 6px 0 0; color: var(--mut); }
+  .more { color: var(--acc); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  /* the product grid (named so it doesn't clash with Tailwind's `grid` utility) */
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+  .crumb { font-size: 14px; color: var(--mut); margin: 18px 0 8px; }
+  .crumb ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .crumb li + li::before { content: "/"; margin-inline-end: 6px; }
+  .crumb a { text-decoration: none; padding-block: 8px; } /* taller tap area; inline, so nothing moves */
+  .crumb a:hover { color: var(--acc); }
+  /* phones and tablets: the trail stays on one line (owner 2026-12-08). A grid: the links take their full width while
+     there is room and the page's own name (the heading right below it) gets the rest, shortened with "…"; only when the
+     links themselves don't fit do they share the room. --crumb-links (the number of links) comes from Breadcrumb.tsx.
+     The links keep their taller tap area (padding with an equal negative margin, so nothing moves). */
+  @media (max-width: 900px) {
+    .crumb ol { display: grid; grid-template-columns: repeat(var(--crumb-links, 1), minmax(0, max-content)) minmax(4.5em, 1fr); }
+    .crumb li { display: flex; min-width: 0; white-space: nowrap; }
+    .crumb li::before { flex: none; }
+    .crumb li > a, .crumb li > span { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .crumb li > a { margin-block: -8px; }
+  }
+  .empty { padding: 48px 20px; text-align: center; border: 1px dashed var(--line); border-radius: 20px; }
+  .empty h2, .empty h3 { font-size: 18px; font-weight: 500; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .lead { font-size: 18px; line-height: 1.85; color: var(--mut); max-width: 34em; margin: 18px 0 28px; }
+  .page-title { font-size: clamp(28px, 3.4vw, 40px); }
+  @media (max-width: 480px) { .product-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
+
+  .skip {
+    position: absolute; inset-inline-start: 12px; top: -60px; z-index: 90;
+    background: var(--acc); color: var(--accInk); padding: 10px 16px; border-radius: 10px;
+    text-decoration: none; font-weight: 600; transition: top 0.2s;
+  }
+  .skip:focus { top: 12px; }
+
+  /* long-form text from Strapi (pages, articles) */
+  .prose p, .prose li { line-height: 1.85; }
+  .prose p { margin: 0 0 12px; }
+  .prose h2 { font-size: 20px; margin: 22px 0 8px; }
+  .prose h3 { margin: 18px 0 6px; }
+}
+
+/* Scroll reveal (homepage, brands page): an element rises in as it enters the viewport, driven by the scroll position
+   (CSS scroll-driven animations), so nothing waits on JavaScript. Progressive: browsers without support, and visitors
+   who ask for reduced motion, simply see it in place. --d (0, 1, 2…) staggers siblings that enter together.
+   Custom utilities (not separate classes) because `animation` must come before `animation-timeline` / `-range`. */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--d, 0) * 7%) entry calc(75% + var(--d, 0) * 7%);
+    }
+  }
+}
+@utility reveal-pop {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal-pop linear both;
+      animation-timeline: view();
+      animation-range: entry calc(20% + var(--d, 0) * 8%) entry calc(90% + var(--d, 0) * 8%);
+    }
+  }
+}
+
+/* keyframes, named <component>-<name>; used as animate-[nhHero-fadeUp_0.5s_var(--ease)_both] or [animation:…] */
+@keyframes brandDirectory-up { from { opacity: 0; transform: translateY(12px); } }
+@keyframes brandsWall-tileIn { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
+@keyframes categoriesMenu-panelIn { from { opacity: 0; transform: translateY(4px); } }
+@keyframes reveal-rise { from { opacity: 0; transform: translateY(34px); } }
+@keyframes reveal-pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes siteHeader-dd { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes siteHeader-deepIn { from { opacity: 0; transform: translateX(calc(28px * var(--x-fwd))); } to { opacity: 1; transform: none; } }
+@keyframes consult-bubble { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes consult-dot { 0%, 60%, 100% { transform: none; opacity: 0.4; } 30% { transform: translateY(-4px); opacity: 1; } }
+@keyframes brandShowcase-pop { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+@keyframes learnPage-dlgIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
+@keyframes learnPage-sheetIn { from { transform: translateY(40px); opacity: 0; } }
+@keyframes nhHero-word { from { opacity: 0; transform: translateY(0.45em); filter: blur(8px); } }
+@keyframes nhHero-fadeUp { from { opacity: 0; transform: translateY(14px); } }
+@keyframes nhHero-stageIn { from { opacity: 0; transform: scale(0.92); } }
+/* the hero's round podium (owner 2026-12-08: "make the circle move, a perfect move", then "make an animation for the
+   circle"): it breathes (rises and grows, then settles) and rings ripple out from its edge to the dashed ring */
+@keyframes nhHero-podium { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-14px) scale(1.06); } }
+@keyframes nhHero-ripple { 0% { transform: scale(1); opacity: 0.95; } 100% { transform: scale(1.22); opacity: 0; } }
+@keyframes shopTabs-cardIn { from { opacity: 0; transform: translateY(18px) scale(0.98); } }
+@keyframes product-barIn { from { transform: translateY(calc(100% + 16px)); opacity: 0; } }
+@keyframes quiz-pickIn { from { opacity: 0; transform: translateY(10px); } }
+@keyframes quiz-shimmer { to { background-position: -150% 0; } }
+@keyframes wishlist-skPulse { 50% { opacity: 0.55; } }

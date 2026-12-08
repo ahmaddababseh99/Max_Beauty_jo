@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_shared_announcements",
+  "info": {
+    "displayName": "Announcement",
+    "icon": "bullhorn"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    },
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "truck",
+        "shield",
+        "cal",
+        "chat",
+        "baby",
+        "alert",
+        "refresh",
+        "gift",
+        "clock",
+        "spark",
+        "tag",
+        "drop",
+        "heart",
+        "check"
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_home_articless",
+  "info": {
+    "displayName": "Articles",
+    "icon": "book"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "link": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    },
+    "articles": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::article.article"
+    },
+    "limit": {
+      "type": "integer",
+      "default": 3
+    }
+  }
+}

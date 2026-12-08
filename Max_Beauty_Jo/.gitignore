@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+*.log
+.env
+.env.local
+.env.*.local
+
+# Local only, not needed to build or deploy the site
+/CLAUDE.md
+/docs/
+/reference/
+/brand/
+/cms/scripts/
+/cms/.strapi-updater.json
+/web/urls.txt
+/web/AGENTS.md

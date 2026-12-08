@@ -1,0 +1,91 @@
+{
+  "kind": "collectionType",
+  "collectionName": "orders",
+  "info": {
+    "singularName": "order",
+    "pluralName": "orders",
+    "displayName": "Orders",
+    "description": "الطلبات"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "order_number": {
+      "type": "string",
+      "unique": true
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::customer.customer",
+      "inversedBy": "orders"
+    },
+    "customer_name": {
+      "type": "string",
+      "required": true
+    },
+    "phone": {
+      "type": "string",
+      "required": true
+    },
+    "governorate": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::governorate.governorate"
+    },
+    "area": {
+      "type": "string"
+    },
+    "address": {
+      "type": "text"
+    },
+    "order_status": {
+      "type": "enumeration",
+      "enum": [
+        "received",
+        "preparing",
+        "out_for_delivery",
+        "delivered",
+        "cancelled"
+      ],
+      "default": "received"
+    },
+    "items": {
+      "type": "component",
+      "component": "order.item",
+      "repeatable": true
+    },
+    "samples": {
+      "type": "json"
+    },
+    "coupon_code": {
+      "type": "string"
+    },
+    "subtotal": {
+      "type": "decimal"
+    },
+    "coupon_eligible_subtotal": {
+      "type": "decimal",
+      "default": 0
+    },
+    "discount": {
+      "type": "decimal",
+      "default": 0
+    },
+    "delivery_fee": {
+      "type": "decimal",
+      "default": 0
+    },
+    "total": {
+      "type": "decimal"
+    },
+    "notes": {
+      "type": "text"
+    },
+    "edited_at": {
+      "type": "datetime"
+    }
+  }
+}

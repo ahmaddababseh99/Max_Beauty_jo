@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_home_concern_grids",
+  "info": {
+    "displayName": "Concern grid",
+    "icon": "apps"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "link": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    },
+    "concerns": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::concern.concern"
+    }
+  }
+}

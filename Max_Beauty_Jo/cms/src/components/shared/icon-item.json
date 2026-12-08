@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_shared_icon_items",
+  "info": {
+    "displayName": "Icon item",
+    "icon": "star"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "truck",
+        "shield",
+        "cal",
+        "chat",
+        "baby",
+        "alert",
+        "refresh",
+        "gift",
+        "clock",
+        "spark",
+        "tag",
+        "drop",
+        "heart",
+        "check"
+      ],
+      "default": "check"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text"
+    }
+  }
+}

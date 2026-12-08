@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_home_brands_strips",
+  "info": {
+    "displayName": "Brands strip",
+    "icon": "briefcase",
+    "description": "الماركات بالرئيسية: اختار لحد 20 ماركة بالترتيب (الأولى بتطلع كبيرة)، وأزرار الأقسام بتنعمل لحالها من أقسام منتجاتها"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "link": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    },
+    "brands": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::brand.brand"
+    },
+    "show_tabs": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

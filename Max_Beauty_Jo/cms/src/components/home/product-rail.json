@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_home_product_rails",
+  "info": {
+    "displayName": "Product rail",
+    "icon": "grid"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "source": {
+      "type": "enumeration",
+      "enum": [
+        "best_sellers",
+        "top_rated",
+        "on_sale",
+        "new_arrivals",
+        "manual"
+      ],
+      "default": "best_sellers"
+    },
+    "products": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product.product"
+    },
+    "limit": {
+      "type": "integer",
+      "default": 8
+    },
+    "link": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    }
+  }
+}

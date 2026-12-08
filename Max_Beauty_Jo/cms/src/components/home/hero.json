@@ -1,0 +1,50 @@
+{
+  "collectionName": "components_home_heros",
+  "info": {
+    "displayName": "Hero",
+    "icon": "picture"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "primary_cta": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    },
+    "secondary_cta": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    },
+    "trust_points": {
+      "type": "component",
+      "component": "shared.icon-item",
+      "repeatable": true
+    },
+    "hero_products": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product.product"
+    },
+    "badge_title": {
+      "type": "string"
+    },
+    "badge_text": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "kind": "collectionType",
+  "collectionName": "governorates",
+  "info": {
+    "singularName": "governorate",
+    "pluralName": "governorates",
+    "displayName": "Governorates",
+    "description": "المحافظات ورسوم التوصيل لكل وحدة. الرسوم بتنضاف على الطلب كاملة وما بيطبق عليها أي خصم."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "delivery_fee": {
+      "type": "decimal",
+      "required": true,
+      "min": 0,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "sort": {
+      "type": "integer",
+      "default": 0,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    }
+  }
+}

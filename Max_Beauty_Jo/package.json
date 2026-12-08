@@ -1,0 +1,19 @@
+{
+  "name": "nadra",
+  "private": true,
+  "description": "Nadra storefront monorepo: cms/ (Strapi 5) + web/ (Next.js)",
+  "scripts": {
+    "setup": "npm install && npm --prefix cms install && npm --prefix web install",
+    "dev": "concurrently -k -n cms,web -c magenta,cyan \"npm --prefix cms run develop\" \"npm --prefix web run dev\"",
+    "dev:cms": "npm --prefix cms run develop",
+    "dev:web": "npm --prefix web run dev",
+    "test": "npm --prefix web test",
+    "check": "npm --prefix web run typecheck && npm --prefix web run lint && npm --prefix web test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

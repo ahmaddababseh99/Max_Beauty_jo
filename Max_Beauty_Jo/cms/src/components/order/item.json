@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_order_items",
+  "info": {
+    "displayName": "Order item",
+    "icon": "shoppingCart"
+  },
+  "options": {},
+  "attributes": {
+    "product": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::product.product"
+    },
+    "product_name": {
+      "type": "string"
+    },
+    "unit_price": {
+      "type": "decimal"
+    },
+    "quantity": {
+      "type": "integer",
+      "default": 1
+    },
+    "subscription_months": {
+      "type": "integer",
+      "default": 0
+    },
+    "line_total": {
+      "type": "decimal"
+    }
+  }
+}

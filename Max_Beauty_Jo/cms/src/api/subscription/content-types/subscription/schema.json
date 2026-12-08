@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "subscriptions",
+  "info": {
+    "singularName": "subscription",
+    "pluralName": "subscriptions",
+    "displayName": "Subscriptions",
+    "description": "اشتراكات التجديد التلقائي"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "customer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::customer.customer"
+    },
+    "product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product"
+    },
+    "every_months": {
+      "type": "integer",
+      "default": 2
+    },
+    "next_date": {
+      "type": "date"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

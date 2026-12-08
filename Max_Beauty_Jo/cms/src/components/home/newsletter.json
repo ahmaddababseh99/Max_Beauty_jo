@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_home_newsletters",
+  "info": {
+    "displayName": "Newsletter",
+    "icon": "envelop"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "button": {
+      "type": "string"
+    },
+    "success_title": {
+      "type": "string"
+    },
+    "success_text": {
+      "type": "text"
+    }
+  }
+}

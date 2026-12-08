@@ -1,0 +1,49 @@
+{
+  "name": "cms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Strapi application",
+  "scripts": {
+    "build": "strapi build",
+    "console": "strapi console",
+    "deploy": "strapi deploy",
+    "dev": "strapi develop",
+    "develop": "strapi develop",
+    "start": "strapi start",
+    "strapi": "strapi",
+    "upgrade": "npx @strapi/upgrade latest",
+    "upgrade:dry": "npx @strapi/upgrade latest --dry",
+    "import:products": "node scripts/import-products.js",
+    "import:images": "node scripts/import-images.js",
+    "import:brand-logos": "node scripts/import-brand-logos.js",
+    "test": "node --test tests/",
+    "i18n:english": "node scripts/add-english.js",
+    "tag:skincare": "node scripts/tag-skincare.js",
+    "import:prices": "node scripts/import-prices.js",
+    "remove:brand": "node scripts/remove-brand.js",
+    "remove:products": "node scripts/remove-products.js"
+  },
+  "dependencies": {
+    "@strapi/database": "5.63.0",
+    "@strapi/plugin-cloud": "5.63.0",
+    "@strapi/plugin-users-permissions": "5.63.0",
+    "@strapi/strapi": "5.63.0",
+    "better-sqlite3": "12.11.1",
+    "pg": "^8.23.1",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.30.3",
+    "styled-components": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=22.0.0 <=26.x.x",
+    "npm": ">=6.0.0"
+  },
+  "strapi": {
+    "uuid": "1666c0ef-23cc-4357-943a-5f4cb7d68772",
+    "installId": "ba02d3e7a01d660808fad3c49699603091d1d1b0cd8f25163e443c6b94dd27c0"
+  },
+  "devDependencies": {
+    "jszip": "^3.10.2"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_page_rich_texts",
+  "info": {
+    "displayName": "Text",
+    "description": "عنوان ونص منسّق (فقرات، عناوين، قوائم، روابط)",
+    "icon": "align-right"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "body": {
+      "type": "blocks"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_quiz_options",
+  "info": {
+    "displayName": "Quiz option",
+    "icon": "check"
+  },
+  "options": {},
+  "attributes": {
+    "value": {
+      "type": "string",
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "string"
+    }
+  }
+}
